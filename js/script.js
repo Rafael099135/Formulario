@@ -3,6 +3,8 @@ const formulario = document.getElementById("formulario");
 
 const email = document.getElementById("email");
 const telefone = document.getElementById("telefone");
+const cpf = document.getElementById("cpf");
+const data = document.getElementById("dataNascimento");
 
 // Mostrar mensagens de erro
 function mostrarErro(campo, mensagem) {
@@ -28,7 +30,6 @@ function validarEmail() {
         return false;
     }
 
-    
     return true;
 }
 
@@ -42,7 +43,77 @@ function validarTelefone() {
 
     if (
         Number(numero.substring(0, 2)) < 11 ||
-        Number(numero.substring(0, 2)) > 99) {
+        Number(numero.substring(0, 2)) > 99
+    ) {
+        return false;
+    }
+
+    return true;
+}
+
+// Validar CPF
+function validarCPF() {
+    const numero = cpf.value.replace(/\D/g, "");
+
+    if (numero.length !== 11) {
+        return false;
+    }
+
+    if (/^(\d)\1{10}$/.test(numero)) {
+        return false;
+    }
+
+    let soma = 0;
+
+    for (let i = 0; i < 9; i++) {
+        soma += Number(numero[i]) * (10 - i);
+    }
+
+    let resto = (soma * 10) % 11;
+
+    if (resto === 10) {
+        resto = 0;
+    }
+
+    if (resto !== Number(numero[9])) {
+        return false;
+    }
+
+    soma = 0;
+
+    for (let i = 0; i < 10; i++) {
+        soma += Number(numero[i]) * (11 - i);
+    }
+
+    resto = (soma * 10) % 11;
+
+    if (resto === 10) {
+        resto = 0;
+    }
+
+    if (resto !== Number(numero[10])) {
+        return false;
+    }
+
+    return true;
+}
+
+// Validar data de nascimento
+function validarData() {
+    const valor = data.value;
+
+    if (!valor) {
+        return false;
+    }
+
+    const dataNascimento = new Date(valor + "T00:00:00");
+    const hoje = new Date();
+
+    if (isNaN(dataNascimento.getTime())) {
+        return false;
+    }
+
+    if (dataNascimento > hoje) {
         return false;
     }
 
@@ -55,8 +126,10 @@ formulario.addEventListener("submit", function(event) {
 
     const emailValido = validarEmail();
     const telefoneValido = validarTelefone();
+    const cpfValido = validarCPF();
+    const dataValida = validarData();
 
-    if (emailValido && telefoneValido) {
-        alert("E-mail e telefone validados com sucesso!");
+    if (emailValido && telefoneValido && cpfValido && dataValida) {
+        alert("Todos os campos foram validados com sucesso!");
     }
 });
