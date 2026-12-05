@@ -1,6 +1,18 @@
 /* Importação da fonte */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
+/* Paleta de cores */
+:root {
+    --cor-primaria: #E43A12;
+    --cor-secundaria: #2135A6;
+    --cor-texto: #292524;
+    --cor-texto-secundario: #57534E;
+    --cor-borda: #D6D3D1;
+    --cor-erro: #DC2626;
+    --cor-sucesso: #16A34A;
+    --cor-fundo: #FFFFFF;
+}
+
 /* Configurações gerais */
 * {
     margin: 0;
@@ -10,44 +22,53 @@
 
 body {
     font-family: 'Poppins', Arial, sans-serif;
-    background-color: #ffffff;
-    color: #292524;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
 }
 
 /* Estrutura principal */
 .container {
     display: flex;
+    align-items: flex-start;
     min-height: 100vh;
 }
 
 /* Área do formulário */
 .formulario-container {
-    width: 52%;
-    padding: 48px 60px;
-    background-color: #ffffff;
+    width: 51.25%;
+    min-width: 0;
+    padding: 64px;
+    background-color: var(--cor-fundo);
 }
 
 /* Cabeçalho */
 header {
-    margin-bottom: 40px;
+    margin-bottom: 48px;
 }
 
 header h1 {
     font-size: 24px;
     font-weight: 600;
+    line-height: 125%;
     margin-bottom: 8px;
 }
 
 header p {
-    font-size: 14px;
-    line-height: 1.6;
-    color: #57534e;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 150%;
+    color: var(--cor-texto-secundario);
 }
 
 /* Informações do participante */
+#formulario {
+    width: 100%;
+}
+
 #formulario h2 {
     font-size: 16px;
     font-weight: 600;
+    line-height: 125%;
     margin-bottom: 24px;
 }
 
@@ -55,49 +76,99 @@ header p {
 .campo {
     display: flex;
     flex-direction: column;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 .campo label {
     font-size: 14px;
-    font-weight: 500;
-    color: #57534e;
-    margin-bottom: 6px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 4px;
 }
 
 /* Campos de entrada */
 .campo input,
 .campo select {
     width: 100%;
+    min-width: 0;
     height: 48px;
     padding: 12px 16px;
-    border: 1px solid #d6d3d1;
+
+    border: 1px solid var(--cor-borda);
     border-radius: 8px;
-    background-color: #ffffff;
-    color: #292524;
+
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+
     font-family: inherit;
-    font-size: 14px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
 }
 
 /* Textos internos dos campos */
 .campo input::placeholder {
-    color: #a8a29e;
+    color: #A8A29E;
 }
 
-/* Campos selecionados */
+/* Foco nos campos */
 .campo input:focus,
 .campo select:focus {
     outline: none;
-    border-color: #f3541c;
-    box-shadow: 0 0 0 2px #fee7d6;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 2px #FEE7D6;
 }
 
-.campo select {
-    cursor: pointer;
-}
-
+.campo select,
 .campo input[type="date"] {
     cursor: pointer;
+}
+
+/* Mensagens de erro */
+.erro {
+    display: block;
+    color: var(--cor-erro);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+/* Remove o espaço quando não existe mensagem */
+.erro:empty {
+    margin-top: 0;
+}
+
+/* Campos inválidos */
+.campo input.invalido,
+.campo select.invalido {
+    border: 2px solid var(--cor-erro);
+    padding: 11px 15px;
+}
+
+/* Foco em campos inválidos */
+.campo input.invalido:focus,
+.campo select.invalido:focus {
+    border-color: var(--cor-erro);
+    box-shadow: 0 0 0 2px #FEE2E2;
+}
+
+/* Campos válidos */
+.campo input.valido,
+.campo select.valido {
+    border-color: var(--cor-sucesso);
+}
+
+/* Foco em campos válidos */
+.campo input.valido:focus,
+.campo select.valido:focus {
+    border-color: var(--cor-sucesso);
+    box-shadow: 0 0 0 2px #DCFCE7;
 }
 
 /* Termos e condições */
@@ -105,26 +176,30 @@ header p {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    margin-top: 32px;
-    margin-bottom: 40px;
+    margin-top: 48px;
+    margin-bottom: 64px;
 }
 
+/* Checkbox */
 .termos input {
-    width: 20px;
-    height: 20px;
-    accent-color: #f3541c;
+    width: 24px;
+    height: 24px;
     flex-shrink: 0;
+    accent-color: var(--cor-primaria);
     cursor: pointer;
 }
 
+/* Texto dos termos */
 .termos label {
-    font-size: 14px;
-    line-height: 1.6;
-    color: #57534e;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 150%;
+    color: var(--cor-texto-secundario);
 }
 
+/* Destaque dos termos */
 .termos span {
-    color: #e43a12;
+    color: var(--cor-primaria);
     font-weight: 500;
 }
 
@@ -132,63 +207,93 @@ header p {
 .botoes {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
     gap: 16px;
 }
 
+/* Configuração dos botões */
 .botoes button {
+    height: 48px;
+    min-width: 120px;
     padding: 12px 24px;
-    min-height: 48px;
+
     border-radius: 8px;
+
     font-family: inherit;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
+    line-height: 24px;
+
     cursor: pointer;
+    white-space: nowrap;
+
     transition: background-color 0.2s;
 }
 
 /* Botão cancelar */
 #btnCancelar {
-    color: #e43a12;
-    background-color: #ffffff;
-    border: 1px solid #e43a12;
+    width: 123px;
+    color: var(--cor-primaria);
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-primaria);
 }
 
 #btnCancelar:hover {
-    background-color: #fff1e8;
+    background-color: #FFF1E8;
 }
 
 /* Botão fazer inscrição */
 #btnInscricao {
-    color: #ffffff;
-    background-color: #e43a12;
-    border: 1px solid #e43a12;
+    width: 169px;
+    color: var(--cor-fundo);
+    background-color: var(--cor-primaria);
+    border: 1px solid var(--cor-primaria);
 }
 
 #btnInscricao:hover {
-    background-color: #c93210;
+    background-color: #C93210;
 }
 
-/* Painel lateral */
+/* Navegação por teclado */
+.botoes button:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 3px;
+}
+
+/* Painel lateral azul */
 .painel-lateral {
-    width: 48%;
-    background-color: #2135a6;
+    width: 48.75%;
+    min-width: 0;
+    height: 100vh;
+
+    position: sticky;
+    top: 0;
+
+    background-color: var(--cor-secundaria);
     padding: 48px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
+    gap: 48px;
 }
 
 /* Ilustração principal */
 .ilustracao {
     width: 100%;
-    max-width: 460px;
+    max-width: 500px;
+    min-height: 0;
+    flex-shrink: 1;
 }
 
 .ilustracao img {
     display: block;
     width: 100%;
+    max-height: calc(100vh - 200px);
     height: auto;
+    object-fit: contain;
 }
 
 /* Logotipos institucionais */
@@ -197,11 +302,151 @@ header p {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 40px;
+    flex-shrink: 0;
 }
 
 .logotipos img {
-    width: 220px;
+    display: block;
+    width: 212.25px;
     max-width: 100%;
     height: auto;
+}
+
+/* ==================================== */
+/* RESPONSIVIDADE                       */
+/* ==================================== */
+
+/* Notebooks e computadores menores */
+@media (max-width: 1200px) {
+
+    .formulario-container {
+        padding: 40px;
+    }
+
+    .painel-lateral {
+        padding: 32px;
+        gap: 32px;
+    }
+
+    .ilustracao {
+        max-width: 440px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+
+    .container {
+        flex-direction: column-reverse;
+    }
+
+    .formulario-container {
+        width: 100%;
+        padding: 40px;
+    }
+
+    .painel-lateral {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 32px;
+        gap: 24px;
+    }
+
+    .ilustracao {
+        max-width: 320px;
+    }
+
+    .ilustracao img {
+        max-height: none;
+    }
+
+    .logotipos img {
+        width: 180px;
+    }
+
+    .termos {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+
+    .formulario-container {
+        padding: 24px 20px;
+    }
+
+    header {
+        margin-bottom: 32px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    #formulario h2 {
+        margin-bottom: 24px;
+    }
+
+    .campo {
+        margin-bottom: 20px;
+    }
+
+    .painel-lateral {
+        padding: 24px;
+        gap: 20px;
+    }
+
+    .ilustracao {
+        max-width: 230px;
+    }
+
+    .logotipos img {
+        width: 150px;
+    }
+
+    .termos {
+        margin-top: 32px;
+        margin-bottom: 32px;
+    }
+
+    .termos label {
+        font-size: 14px;
+    }
+
+    .botoes {
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+
+    #btnCancelar,
+    #btnInscricao {
+        width: 100%;
+    }
+}
+
+/* Celulares com telas menores */
+@media (max-width: 360px) {
+
+    .formulario-container {
+        padding: 24px 16px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .ilustracao {
+        max-width: 200px;
+    }
+
+    .logotipos img {
+        width: 140px;
+    }
 }
