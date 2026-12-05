@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,7 +32,10 @@
                     <!-- Nome completo -->
                     <div class="campo">
                         <label for="nome">Nome completo</label>
-                        <input type="text" id="nome" name="nome">
+                        <input type="text"
+                            id="nome"
+                            name="nome"
+                            autocomplete="name">
                     </div>
 
                     <!-- Data de nascimento -->
@@ -39,32 +43,37 @@
                         <label for="dataNascimento">
                             Data de nascimento
                         </label>
-                        <input
-                            type="text"
+
+                        <input type="date"
                             id="dataNascimento"
                             name="dataNascimento"
-                            placeholder="DD/MM/AAAA"
-                            inputmode="numeric"
-                            aria-describedby="erroDataNascimento">
-                        <span class="erro" id="erroDataNascimento"></span>
+                            aria-describedby="erro-dataNascimento">
+
+                        <span class="erro"
+                            id="erro-dataNascimento"
+                            aria-live="polite"></span>
                     </div>
 
                     <!-- CPF -->
                     <div class="campo">
                         <label for="cpf">CPF</label>
-                        <input
-                            type="text"
+
+                        <input type="text"
                             id="cpf"
                             name="cpf"
                             placeholder="000.000.000-00"
                             inputmode="numeric"
-                            aria-describedby="erroCpf">
-                        <span class="erro" id="erroCpf"></span>
+                            aria-describedby="erro-cpf">
+
+                        <span class="erro"
+                            id="erro-cpf"
+                            aria-live="polite"></span>
                     </div>
 
                     <!-- Sexo -->
                     <div class="campo">
                         <label for="sexo">Sexo</label>
+
                         <select id="sexo" name="sexo">
                             <option value>Selecione</option>
                             <option value="feminino">Feminino</option>
@@ -79,50 +88,62 @@
                     <!-- E-mail -->
                     <div class="campo">
                         <label for="email">E-mail</label>
-                        <input
-                            type="email"
+
+                        <input type="email"
                             id="email"
                             name="email"
                             placeholder="nome@email.com"
-                            aria-describedby="erroEmail">
-                        <span class="erro" id="erroEmail"></span>
+                            autocomplete="email"
+                            aria-describedby="erro-email">
+
+                        <span class="erro"
+                            id="erro-email"
+                            aria-live="polite"></span>
                     </div>
 
                     <!-- Telefone -->
                     <div class="campo">
                         <label for="telefone">Telefone</label>
-                        <input
-                            type="tel"
+
+                        <input type="tel"
                             id="telefone"
                             name="telefone"
                             placeholder="(00) 00000-0000"
-                            aria-describedby="erroTelefone">
-                        <span class="erro" id="erroTelefone"></span>
+                            autocomplete="tel"
+                            aria-describedby="erro-telefone">
+
+                        <span class="erro"
+                            id="erro-telefone"
+                            aria-live="polite"></span>
                     </div>
 
                     <!-- Termos e condições -->
                     <div class="termos">
-                        <input
-                            type="checkbox"
+
+                        <input type="checkbox"
                             id="termos"
                             name="termos">
+
                         <label for="termos">
                             Declaro que li e concordo com os
                             <span>Termos e Condições</span>
                             e com a
                             <span>Política de Privacidade.</span>
                         </label>
+
                     </div>
 
                     <!-- Botões -->
                     <div class="botoes">
+
                         <button type="button" id="btnCancelar">
                             Cancelar
                         </button>
 
-                        <button type="button" id="btnInscricao">
+                        <button type="submit" id="btnInscricao">
                             Fazer inscrição
                         </button>
+
                     </div>
 
                 </form>
@@ -133,11 +154,13 @@
             <aside class="painel-lateral">
 
                 <div class="ilustracao">
-                    <!-- Ilustração do Programa Trilhas -->
+                    <img src="assets/images/ilustracao.png"
+                        alt="Ilustração do Programa Trilhas">
                 </div>
 
                 <div class="logotipos">
-                    <!-- Logotipos Trilhas e Inova Maranhão -->
+                    <img src="assets/images/logos.png"
+                        alt="Logotipos Trilhas e Inova Maranhão">
                 </div>
 
             </aside>
@@ -145,4 +168,5 @@
         </main>
 
     </body>
+
 </html>
