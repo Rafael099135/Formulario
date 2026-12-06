@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Testes de Validação - Programa Trilhas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F5F5F5;
+            color: #292524;
+            margin: 0;
+            padding: 24px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 24px;
+            background-color: #FFFFFF;
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: #2135A6;
+        }
+
+        button {
+            background-color: #E43A12;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .tabela-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 24px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border: 1px solid #D6D3D1;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2135A6;
+            color: white;
+        }
+
+        .aprovado {
+            color: #15803D;
+            font-weight: bold;
+        }
+
+        .reprovado {
+            color: #DC2626;
+            font-weight: bold;
+        }
+
+        #resumo {
+            margin-top: 24px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Testes de Validação</h1>
+
+        <p>
+            Programa Trilhas — Desafio 2
+        </p>
+
+        <p>
+            Testes automatizados das funções de validação
+            e máscaras do formulário de inscrição.
+        </p>
+
+        <button id="executarTestes">
+            Executar testes
+        </button>
+
+        <div id="resumo" aria-live="polite"></div>
+
+        <div class="tabela-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Nº</th>
+                        <th>Teste</th>
+                        <th>Entrada</th>
+                        <th>Esperado</th>
+                        <th>Obtido</th>
+                        <th>Resultado</th>
+                    </tr>
+                </thead>
+
+                <tbody id="resultados"></tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+
+    <!-- Estrutura auxiliar para o JavaScript original -->
+    <form id="formulario" hidden novalidate>
+
+        <input id="nome" type="text">
+
+        <input id="dataNascimento" type="text">
+        <span id="erro-dataNascimento"></span>
+
+        <input id="cpf" type="text">
+        <span id="erro-cpf"></span>
+
+        <select id="sexo">
+            <option value="">Selecione</option>
+            <option value="masculino">Masculino</option>
+        </select>
+
+        <input id="email" type="email">
+        <span id="erro-email"></span>
+
+        <input id="telefone" type="tel">
+        <span id="erro-telefone"></span>
+
+        <input id="termos" type="checkbox">
+
+        <button id="btnCancelar" type="button">
+            Cancelar
+        </button>
+
+        <button id="btnInscricao" type="submit">
+            Fazer inscrição
+        </button>
+
+    </form>
+
+
+    <!-- Carregar o JavaScript original do projeto -->
+    <script src="js/script.js"></script>
+
+
+    <!-- Testes automatizados -->
+    <script>
+
+        const resultados = document.getElementById("resultados");
+        const resumo = document.getElementById("resumo");
+
+        let total = 0;
+        let aprovados = 0;
+
+
+        // Registrar resultado de cada teste
+        function registrarTeste(
+            descricao,
+            entrada,
+            esperado,
+            obtido
+        ) {
+
+            total++;
+
+            const aprovado = esperado === obtido;
+
+            if (aprovado) {
+                aprovados++;
+            }
+
+            const linha = document.createElement("tr");
+
+            const valores = [
+                total,
+                descricao,
+                entrada,
+                esperado,
+                obtido,
+                aprovado ? "APROVADO" : "REPROVADO"
+            ];
+
+            valores.forEach(function (valor, indice) {
+
+                const celula = document.createElement("td");
+
+                celula.textContent = valor;
+
+                if (indice === 5) {
+                    celula.className = aprovado
+                        ? "aprovado"
+                        : "reprovado";
+                }
+
+                linha.appendChild(celula);
+
+            });
+
+            resultados.appendChild(linha);
+        }
+
+
+        // Testar funções de validação
+        function testarValidacao(
+            descricao,
+            campo,
+            entrada,
+            validar,
+            esperado
+        ) {
+
+            campo.value = entrada;
+
+            try {
+
+                registrarTeste(
+                    descricao,
+                    entrada,
+                    esperado,
+                    validar()
+                );
+
+            } catch (erro) {
+
+                registrarTeste(
+                    descricao,
+                    entrada,
+                    esperado,
+                    "Erro: " + erro.message
+                );
+
+            }
+        }
+
+
+        // Testar funções de máscara
+        function testarMascara(
+            descricao,
+            entrada,
+            funcao,
+            esperado
+        ) {
+
+            try {
+
+                registrarTeste(
+                    descricao,
+                    entrada,
+                    esperado,
+                    funcao(entrada)
+                );
+
+            } catch (erro) {
+
+                registrarTeste(
+                    descricao,
+                    entrada,
+                    esperado,
+                    "Erro: " + erro.message
+                );
+
+            }
+        }
+
+
+        // Executar todos os testes
+        function executarTodosOsTestes() {
+
+            resultados.innerHTML = "";
+
+            total = 0;
+            aprovados = 0;
+
+
+            // =========================
+            // TESTES DE E-MAIL
+            // =========================
+
+            testarValidacao(
+                "E-mail válido",
+                email,
+                "teste@exemplo.com",
+                validarEmail,
+                true
+            );
+
+            testarValidacao(
+                "E-mail sem arroba",
+                email,
+                "testeexemplo.com",
+                validarEmail,
+                false
+            );
+
+            testarValidacao(
+                "E-mail sem domínio completo",
+                email,
+                "teste@exemplo",
+                validarEmail,
+                false
+            );
+
+            testarValidacao(
+                "E-mail vazio",
+                email,
+                "",
+                validarEmail,
+                false
+            );
+
+
+            // =========================
+            // TESTES DE CPF
+            // =========================
+
+            testarValidacao(
+                "CPF válido",
+                cpf,
+                "529.982.247-25",
+                validarCPF,
+                true
+            );
+
+            testarValidacao(
+                "CPF com dígitos incorretos",
+                cpf,
+                "529.982.247-26",
+                validarCPF,
+                false
+            );
+
+            testarValidacao(
+                "CPF com números repetidos",
+                cpf,
+                "111.111.111-11",
+                validarCPF,
+                false
+            );
+
+            testarValidacao(
+                "CPF incompleto",
+                cpf,
+                "123456789",
+                validarCPF,
+                false
+            );
+
+            testarValidacao(
+                "CPF vazio",
+                cpf,
+                "",
+                validarCPF,
+                false
+            );
+
+
+            // =========================
+            // TESTES DE TELEFONE
+            // =========================
+
+            testarValidacao(
+                "Celular válido",
+                telefone,
+                "(98) 91234-5678",
+                validarTelefone,
+                true
+            );
+
+            testarValidacao(
+                "Telefone fixo válido",
+                telefone,
+                "(98) 3234-5678",
+                validarTelefone,
+                true
+            );
+
+            testarValidacao(
+                "Telefone incompleto",
+                telefone,
+                "989123",
+                validarTelefone,
+                false
+            );
+
+            testarValidacao(
+                "DDD inválido",
+                telefone,
+                "(00) 91234-5678",
+                validarTelefone,
+                false
+            );
+
+            testarValidacao(
+                "Celular sem dígito inicial 9",
+                telefone,
+                "(98) 81234-5678",
+                validarTelefone,
+                false
+            );
+
+            testarValidacao(
+                "Telefone vazio",
+                telefone,
+                "",
+                validarTelefone,
+                false
+            );
+
+
+            // =========================
+            // TESTES DE DATA
+            // =========================
+
+            testarValidacao(
+                "Data válida",
+                data,
+                "15/08/2000",
+                validarData,
+                true
+            );
+
+            testarValidacao(
+                "Data inexistente",
+                data,
+                "31/02/2000",
+                validarData,
+                false
+            );
+
+            testarValidacao(
+                "Ano bissexto",
+                data,
+                "29/02/2000",
+                validarData,
+                true
+            );
+
+            testarValidacao(
+                "Ano não bissexto",
+                data,
+                "29/02/2001",
+                validarData,
+                false
+            );
+
+            const anoFuturo = new Date().getFullYear() + 1;
+
+            testarValidacao(
+                "Data futura",
+                data,
+                "01/01/" + anoFuturo,
+                validarData,
+                false
+            );
+
+            testarValidacao(
+                "Mês inválido",
+                data,
+                "10/13/2000",
+                validarData,
+                false
+            );
+
+            testarValidacao(
+                "Dia inválido",
+                data,
+                "00/12/2000",
+                validarData,
+                false
+            );
+
+            testarValidacao(
+                "Data incompleta",
+                data,
+                "15/08/20",
+                validarData,
+                false
+            );
+
+            testarValidacao(
+                "Data vazia",
+                data,
+                "",
+                validarData,
+                false
+            );
+
+
+            // =========================
+            // TESTES DAS MÁSCARAS
+            // =========================
+
+            testarMascara(
+                "Máscara da data",
+                "15082000",
+                mascaraData,
+                "15/08/2000"
+            );
+
+            testarMascara(
+                "Limite de dígitos da data",
+                "150820001234",
+                mascaraData,
+                "15/08/2000"
+            );
+
+            testarMascara(
+                "Remover letras da data",
+                "15abc082000",
+                mascaraData,
+                "15/08/2000"
+            );
+
+            testarMascara(
+                "Máscara do CPF",
+                "52998224725",
+                mascaraCPF,
+                "529.982.247-25"
+            );
+
+            testarMascara(
+                "Limite de dígitos do CPF",
+                "529982247251234",
+                mascaraCPF,
+                "529.982.247-25"
+            );
+
+            testarMascara(
+                "Remover letras do CPF",
+                "529abc98224725",
+                mascaraCPF,
+                "529.982.247-25"
+            );
+
+            testarMascara(
+                "Máscara do celular",
+                "98912345678",
+                mascaraTelefone,
+                "(98) 91234-5678"
+            );
+
+            testarMascara(
+                "Máscara do telefone fixo",
+                "9832345678",
+                mascaraTelefone,
+                "(98) 3234-5678"
+            );
+
+            testarMascara(
+                "Limite de dígitos do telefone",
+                "989123456781234",
+                mascaraTelefone,
+                "(98) 91234-5678"
+            );
+
+            testarMascara(
+                "Remover letras do telefone",
+                "98abc912345678",
+                mascaraTelefone,
+                "(98) 91234-5678"
+            );
+
+
+            // =========================
+            // TESTES DE INTEGRAÇÃO
+            // =========================
+
+            mostrarErro(cpf, "CPF inválido.");
+
+            registrarTeste(
+                "Aplicação da classe de erro",
+                "mostrarErro()",
+                true,
+                cpf.classList.contains("invalido")
+            );
+
+            registrarTeste(
+                "Exibição da mensagem de erro",
+                "CPF inválido.",
+                "CPF inválido.",
+                document.getElementById("erro-cpf").textContent
+            );
+
+            mostrarSucesso(cpf);
+
+            registrarTeste(
+                "Aplicação da classe de sucesso",
+                "mostrarSucesso()",
+                true,
+                cpf.classList.contains("valido")
+            );
+
+            registrarTeste(
+                "Remoção da mensagem de erro",
+                "mostrarSucesso()",
+                "",
+                document.getElementById("erro-cpf").textContent
+            );
+
+            cpf.value = "52998224725";
+
+            cpf.dispatchEvent(
+                new Event("input", { bubbles: true })
+            );
+
+            registrarTeste(
+                "Aplicação automática da máscara",
+                "52998224725",
+                "529.982.247-25",
+                cpf.value
+            );
+
+            document.getElementById("nome").value = "João da Silva";
+
+            email.value = "teste@exemplo.com";
+            termos.checked = true;
+
+            document.getElementById("btnCancelar").click();
+
+            registrarTeste(
+                "Cancelar limpa o CPF",
+                "Botão Cancelar",
+                "",
+                cpf.value
+            );
+
+            registrarTeste(
+                "Cancelar limpa o nome",
+                "Botão Cancelar",
+                "",
+                document.getElementById("nome").value
+            );
+
+            registrarTeste(
+                "Cancelar limpa o e-mail",
+                "Botão Cancelar",
+                "",
+                email.value
+            );
+
+            registrarTeste(
+                "Cancelar remove os estados de validação",
+                "Botão Cancelar",
+                false,
+                cpf.classList.contains("valido") ||
+                cpf.classList.contains("invalido")
+            );
+
+            registrarTeste(
+                "Cancelar desmarca os termos",
+                "Botão Cancelar",
+                false,
+                termos.checked
+            );
+
+
+            // =========================
+            // RESULTADO FINAL
+            // =========================
+
+            const reprovados = total - aprovados;
+
+            const percentual = (
+                (aprovados / total) * 100
+            ).toFixed(2);
+
+            resumo.textContent =
+                "Total: " + total +
+                " | Aprovados: " + aprovados +
+                " | Reprovados: " + reprovados +
+                " | Aproveitamento: " + percentual + "%";
+
+            resumo.className = reprovados === 0
+                ? "aprovado"
+                : "reprovado";
+
+        }
+
+
+        document.getElementById("executarTestes")
+            .addEventListener("click", executarTodosOsTestes);
+
+    </script>
+
+</body>
+
+</html>
