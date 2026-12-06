@@ -123,8 +123,8 @@ header p {
     box-shadow: 0 0 0 2px #FEE7D6;
 }
 
-.campo select,
-.campo input[type="date"] {
+/* Campo de seleção */
+.campo select {
     cursor: pointer;
 }
 
@@ -144,20 +144,6 @@ header p {
     margin-top: 0;
 }
 
-/* Campos inválidos */
-.campo input.invalido,
-.campo select.invalido {
-    border: 2px solid var(--cor-erro);
-    padding: 11px 15px;
-}
-
-/* Foco em campos inválidos */
-.campo input.invalido:focus,
-.campo select.invalido:focus {
-    border-color: var(--cor-erro);
-    box-shadow: 0 0 0 2px #FEE2E2;
-}
-
 /* Campos válidos */
 .campo input.valido,
 .campo select.valido {
@@ -169,6 +155,24 @@ header p {
 .campo select.valido:focus {
     border-color: var(--cor-sucesso);
     box-shadow: 0 0 0 2px #DCFCE7;
+}
+
+/* Campos inválidos */
+.campo input.invalido,
+.campo select.invalido,
+.campo input[aria-invalid="true"],
+.campo select[aria-invalid="true"] {
+    border: 2px solid var(--cor-erro);
+    padding: 11px 15px;
+}
+
+/* Foco em campos inválidos */
+.campo input.invalido:focus,
+.campo select.invalido:focus,
+.campo input[aria-invalid="true"]:focus,
+.campo select[aria-invalid="true"]:focus {
+    border-color: var(--cor-erro);
+    box-shadow: 0 0 0 2px #FEE2E2;
 }
 
 /* Termos e condições */
@@ -187,6 +191,12 @@ header p {
     flex-shrink: 0;
     accent-color: var(--cor-primaria);
     cursor: pointer;
+}
+
+/* Foco no checkbox */
+.termos input:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 3px;
 }
 
 /* Texto dos termos */
